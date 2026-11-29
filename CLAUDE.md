@@ -8,7 +8,7 @@ A Rust Cargo workspace. The crates are in `crates/`:
 
 - `bh-cli`: the `bh` binary (command line tool).
 - `bh-core`: agent loop, model provider trait, tool router trait.
-- `bh-mcp`: MCP client on `rmcp`.
+- `bh-mcp`: MCP client on `rmcp` (spec 2026-07-28, falls back to 2025-11-25). `examples/free-tool-server.rs` is a local MCP server with free tools.
 - `bh-proto`, `bh-pay`, `bh-discover`: stubs for milestone M1.
 - `bh-signer`: binary stub. It will hold keys and policy. The model must never reach it.
 
@@ -26,6 +26,8 @@ Record the exact commands here. A session must be able to copy them and run them
 | ---- | ------- |
 | Install dependencies | `cargo fetch --locked` |
 | Run the app | `cp .env.example .env` once and set `ANTHROPIC_API_KEY`, then `cargo run -p bh-cli -- run "say hello"` |
+| Start the free demo MCP server | `cargo run -p bh-mcp --example free-tool-server` (serves `http://127.0.0.1:8787/mcp`) |
+| Run the app with an MCP server | In a second terminal: `cargo run -p bh-cli -- run --mcp http://127.0.0.1:8787/mcp "What is the word of the day?"` |
 | Run all tests | `cargo test --workspace` |
 | Run one test | `cargo test -p <crate> <test_name>` (example: `cargo test -p bh-core step_limit`) |
 | Type check | `cargo check --workspace --all-targets` |

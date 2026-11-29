@@ -12,3 +12,18 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+async-trait.workspace = true
+bh-core.workspace = true
+rmcp = { workspace = true, features = ["client", "reqwest", "transport-streamable-http-client-reqwest"] }
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+axum.workspace = true
+rmcp = { workspace = true, features = ["server", "macros", "transport-streamable-http-server"] }
+schemars.workspace = true
+serde.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
