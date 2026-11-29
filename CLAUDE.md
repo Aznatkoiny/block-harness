@@ -16,6 +16,7 @@ A Rust Cargo workspace. The crates are in `crates/`:
 
 - Rust 1.97.0, pinned in `rust-toolchain.toml`. Install `rustup` (https://rustup.rs). It reads the pin and installs that version on first use.
 - No other tools are needed.
+- `bh` reads `ANTHROPIC_API_KEY` from `.env` or the shell. Optional: `BH_MODEL` (default `claude-opus-5-5`) and `ANTHROPIC_BASE_URL`.
 
 ## Commands
 
@@ -24,7 +25,7 @@ Record the exact commands here. A session must be able to copy them and run them
 | Task | Command |
 | ---- | ------- |
 | Install dependencies | `cargo fetch --locked` |
-| Run the app | `cargo run -p bh-cli --` |
+| Run the app | `cp .env.example .env` once and set `ANTHROPIC_API_KEY`, then `cargo run -p bh-cli -- run "say hello"` |
 | Run all tests | `cargo test --workspace` |
 | Run one test | `cargo test -p <crate> <test_name>` (example: `cargo test -p bh-core step_limit`) |
 | Type check | `cargo check --workspace --all-targets` |

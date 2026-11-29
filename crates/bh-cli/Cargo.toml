@@ -12,6 +12,11 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+anyhow.workspace = true
+bh-core.workspace = true
+clap.workspace = true
+dotenvy.workspace = true
+tokio.workspace = true
 
 [[bin]]
 name = "bh"
