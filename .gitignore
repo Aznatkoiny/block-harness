@@ -3,3 +3,9 @@
 
 # OS files
 .DS_Store
+
+# Secrets. Commit .env.example with the names only.
+.env
+
+# Rust build output
+/target

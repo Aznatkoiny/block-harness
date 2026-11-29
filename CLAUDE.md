@@ -4,7 +4,19 @@ This file tells Claude Code how to work in this repository. Every session reads 
 
 ## Status
 
-The repository has no application code yet. When the first stack is added (language, package manager, framework), fill in the "Commands" section below in the same pull request.
+A Rust Cargo workspace. The crates are in `crates/`:
+
+- `bh-cli`: the `bh` binary (command line tool).
+- `bh-core`: agent loop, model provider trait, tool router trait.
+- `bh-mcp`: MCP client on `rmcp` (spec 2026-07-28, falls back to 2025-11-25). `examples/free-tool-server.rs` is a local MCP server with free tools.
+- `bh-proto`, `bh-pay`, `bh-discover`: stubs for milestone M1.
+- `bh-signer`: binary stub. It will hold keys and policy. The model must never reach it.
+
+## Toolchain
+
+- Rust 1.97.0, pinned in `rust-toolchain.toml`. Install `rustup` (https://rustup.rs). It reads the pin and installs that version on first use.
+- No other tools are needed.
+- `bh` reads `ANTHROPIC_API_KEY` from `.env` or the shell. Optional: `BH_MODEL` (default `claude-opus-5-5`) and `ANTHROPIC_BASE_URL`.
 
 ## Commands
 
@@ -12,13 +24,17 @@ Record the exact commands here. A session must be able to copy them and run them
 
 | Task | Command |
 | ---- | ------- |
-| Install dependencies | _not set yet_ |
-| Run the app | _not set yet_ |
-| Run all tests | _not set yet_ |
-| Run one test | _not set yet_ |
-| Type check | _not set yet_ |
-| Lint and format | _not set yet_ |
-| Build | _not set yet_ |
+| Install dependencies | `cargo fetch --locked` |
+| Run the app | `cp .env.example .env` once and set `ANTHROPIC_API_KEY`, then `cargo run -p bh-cli -- run "say hello"` |
+| Start the free demo MCP server | `cargo run -p bh-mcp --example free-tool-server` (serves `http://127.0.0.1:8787/mcp`) |
+| Run the app with an MCP server | In a second terminal: `cargo run -p bh-cli -- run --mcp http://127.0.0.1:8787/mcp "What is the word of the day?"` |
+| Run all tests | `cargo test --workspace` |
+| Run one test | `cargo test -p <crate> <test_name>` (example: `cargo test -p bh-core step_limit`) |
+| Type check | `cargo check --workspace --all-targets` |
+| Lint and format | `cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings` (fix format: `cargo fmt --all`) |
+| Build | `cargo build --workspace --release` (the binary is `target/release/bh`) |
+
+CI (`.github/workflows/ci.yml`) runs the format, lint, and test commands on macOS and Linux for every pull request.
 
 Rules for these commands:
 

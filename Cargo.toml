@@ -1,0 +1,37 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Aznatkoiny/block-harness"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace.dependencies]
+bh-core = { path = "crates/bh-core" }
+bh-mcp = { path = "crates/bh-mcp" }
+anyhow = "1.0.105"
+axum = "0.8"
+rmcp = { version = "3.12.0", default-features = false }
+schemars = "1.1.0"
+tokio-util = "0.7"
+async-trait = "0.1.92"
+bytes = "1.12.2"
+clap = { version = "4.6.10", features = ["derive", "env"] }
+dotenvy = "0.15.7"
+futures-util = "0.3.34"
+reqwest = { version = "0.13.5", features = ["json", "stream"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "net", "time", "signal"] }
+wiremock = "0.6.5"

@@ -1,6 +1,6 @@
 # block-harness
 
-No application code yet. `CLAUDE.md` holds the commands and the rules for Claude Code sessions.
+A Rust agent harness that is also a crypto wallet. `CLAUDE.md` holds the commands and the rules for Claude Code sessions.
 
 ## Set up on your Mac (one time)
 
@@ -35,4 +35,4 @@ You need `git` and Claude Code (`claude`) on your Mac.
 
 ## Run and test
 
-See the "Commands" table in `CLAUDE.md`. It is empty until the first code lands.
+Install Rust with `rustup` (https://rustup.rs). The repository pins the version. Then see the "Commands" table in `CLAUDE.md`.
